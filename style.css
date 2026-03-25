@@ -1,0 +1,708 @@
+/* --- CSS Variables (Retro-Modern Palette) --- */
+:root {
+    --primary: #2C3E50;       /* Deep Navy */
+    --accent: #D4AF37;        /* Metallic Gold */
+    --bg: #F9F7F2;            /* Parchment Paper */
+    --text-main: #333333;     /* Dark Charcoal */
+    --text-muted: #666666;    /* Medium Gray for emphasis */
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Base font size for relative units rem scaling based on screen size */
+    font-size: 16px; 
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- Subtle Grain Overlay Effect --- */
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    /* SVG Data URI representing noise */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* --- Generic Containers and Sections --- */
+.container {
+    max-width: 100vw;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+section {
+    width: 100%;
+    padding: 10vh 5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 3rem;
+    text-align: center;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background-color: var(--accent);
+    margin: 1rem auto 0;
+}
+
+/* --- Retro Card & Border Style --- */
+.card {
+    background-color: var(--bg);
+    padding: 1rem;
+    border: 1px solid var(--accent);
+    box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.05); /* Soft shadow indicating depth */
+}
+
+/* Double border as requested */
+.card-inner {
+    border: 4px double var(--accent);
+    padding: 2.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 100vh;
+    text-align: center;
+    justify-content: center;
+    border-bottom: 2px solid var(--accent);
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    /* High z-index to stay above background elements but below grain */
+    z-index: 10;
+}
+
+.reveal-on-load {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: revealUp 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes revealUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subtitle {
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.couple-name {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.couple-name span {
+    color: var(--accent);
+    font-style: italic;
+    font-size: 0.8em;
+    display: inline-block;
+    margin: 0 0.2em;
+}
+
+.date {
+    font-size: 1.2rem;
+    color: var(--text-main);
+    letter-spacing: 0.05em;
+    border-top: 1px solid var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
+}
+
+.scroll-down {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid var(--primary);
+    border-bottom: 2px solid var(--primary);
+    transform: rotate(45deg);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0) rotate(45deg); }
+    40% { transform: translateY(-10px) rotate(45deg); }
+    60% { transform: translateY(-5px) rotate(45deg); }
+}
+
+/* --- Countdown Section (Vanilla JS engine) --- */
+.countdown-section {
+    background-color: var(--primary);
+    color: var(--bg);
+}
+
+.countdown-section .section-title {
+    color: var(--accent);
+}
+
+.countdown-section .section-title::after {
+    background-color: var(--bg);
+}
+
+.countdown-container {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 6rem;
+    height: 6.5rem;
+    border: 3px double var(--accent);
+    background-color: transparent;
+    padding: 0.5rem;
+}
+
+.time-value {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.time-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+    opacity: 0.9;
+}
+
+/* --- Event Details Section --- */
+
+.event-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 900px;
+}
+
+.event-card h3 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.event-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    text-align: left;
+}
+
+.info-item svg {
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+}
+
+.info-item span {
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+/* --- Moment / Gallery Section --- */
+.moment-section {
+    background-color: var(--bg);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.gallery-card {
+    padding: 0.5rem;
+}
+
+.gallery-inner {
+    padding: 0.5rem;
+    border-width: 2px;
+}
+
+.gallery-inner img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    filter: grayscale(20%) sepia(20%); /* Adds a slight retro vibe */
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.gallery-inner img:hover {
+    transform: scale(1.05);
+    filter: grayscale(0%) sepia(0%);
+}
+
+/* --- Map Section --- */
+.map-section {
+    background-color: var(--primary);
+    color: var(--bg);
+}
+
+.map-section .section-title {
+    color: var(--accent);
+}
+
+.map-section .section-title::after {
+    background-color: var(--bg);
+}
+
+.map-card {
+    width: 100%;
+    max-width: 800px;
+}
+
+.map-inner {
+    padding: 2.5rem 1.5rem;
+    gap: 1.5rem;
+}
+
+.map-desc {
+    font-size: 1.1rem;
+    text-align: center;
+    line-height: 1.5;
+    color: var(--text-main);
+}
+
+.map-container {
+    width: 100%;
+    border: 2px solid var(--primary);
+    overflow: hidden;
+}
+
+.btn-map {
+    text-decoration: none;
+    display: inline-block;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    margin-top: 0;
+}
+
+/* --- Gift Section --- */
+.gift-section {
+    background-color: var(--bg);
+}
+
+.gift-subtitle {
+    text-align: center;
+    max-width: 700px;
+    margin-bottom: 3rem;
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+.gift-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.gift-card {
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+
+.gift-card .card-inner {
+    padding: 2.5rem 1.5rem;
+    gap: 1rem;
+}
+
+.bank-icon {
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+.account-number {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--primary);
+    font-weight: bold;
+    letter-spacing: 0.05em;
+}
+
+.account-name {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.btn-copy {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* Notification Popup */
+.copy-notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background-color: var(--primary);
+    color: var(--accent);
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    font-weight: bold;
+    font-family: var(--font-body);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border: 1px solid var(--accent);
+}
+
+.copy-notification.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* --- RSVP Form Section --- */
+.rsvp-section {
+    background-color: var(--primary);
+    color: var(--bg);
+}
+
+.rsvp-section .section-title {
+    color: var(--accent);
+}
+
+.rsvp-card {
+    width: 100%;
+    max-width: 650px;
+}
+
+.rsvp-desc {
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    opacity: 0.9;
+    color: var(--text-main);
+}
+
+.rsvp-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: left;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.9rem;
+    border: 1px solid var(--primary);
+    background-color: transparent;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.4);
+}
+
+.btn-submit {
+    background-color: var(--primary);
+    color: var(--bg);
+    border: 1px solid var(--primary);
+    padding: 1.2rem 2rem;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    margin-top: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Smooth hover on the submit button */
+.btn-submit:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--primary);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-success {
+    margin-top: 2rem;
+    color: var(--primary);
+    font-weight: 600;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Adjust main content padding to account for nav bar */
+main {
+    padding-bottom: 75px;
+}
+
+/* --- Footer --- */
+.footer {
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* --- Breakpoints for Mobile-First & Reponsiveness --- */
+
+/* Tablet & Smaller Devices */
+@media (max-width: 768px) {
+    html {
+        font-size: 14px; /* Scalable font adjustments utilizing rem */
+    }
+    
+    .event-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .gallery-inner img {
+        height: 200px;
+    }
+    
+    .card-inner {
+        padding: 1.5rem;
+    }
+    
+    .time-box {
+        width: 5rem;
+        height: 5.5rem;
+    }
+    
+    .time-value {
+        font-size: 1.8rem;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 480px) {
+    html {
+        font-size: 12px;
+    }
+    
+    section {
+        padding: 8vh 1rem;
+    }
+    
+    .time-box {
+        width: 4.5rem;
+        height: 5rem;
+        gap: 0.2rem;
+    }
+    
+    .time-value {
+        font-size: 1.5rem;
+    }
+}
+
+/* --- Cover Page --- */
+.no-scroll {
+    overflow: hidden;
+    height: 100vh;
+}
+
+.cover-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg);
+    z-index: 9000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease-in-out;
+}
+
+.cover-page.hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cover-content {
+    text-align: center;
+    padding: 2rem;
+    border: 3px double var(--accent);
+    margin: 1.5rem;
+    background-color: rgba(249, 247, 242, 0.9);
+}
+
+.guest-info {
+    margin: 2rem 0;
+    padding: 1.5rem 1rem;
+    border-top: 1px solid var(--accent);
+    border-bottom: 1px solid var(--accent);
+}
+
+.guest-info p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.guest-info h2 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    font-size: 1.8rem;
+}
+
+.btn-open {
+    animation: pulse 2s infinite;
+    border-radius: 30px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+/* --- Bottom Navigation --- */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg);
+    border-top: 2px solid var(--accent);
+    display: flex;
+    justify-content: space-around;
+    padding: 0.5rem 0;
+    z-index: 8000;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 0.75rem;
+    gap: 0.4rem;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+    padding: 0.3rem;
+}
+
+.nav-item.active {
+    opacity: 1;
+    color: var(--accent);
+    transform: translateY(-5px);
+}
+
+.nav-item:hover {
+    opacity: 1;
+}
